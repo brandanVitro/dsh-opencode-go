@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go",
+    "description": "Keeps Go requests on subscription endpoints with a stable session ID. Check model availability and usage here."
+  }
+}

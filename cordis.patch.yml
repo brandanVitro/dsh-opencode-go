@@ -1,0 +1,3 @@
+- insert:
+    - id: local-opencode-go
+      name: '@local/dsh-opencode-go'
