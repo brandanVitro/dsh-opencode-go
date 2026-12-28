@@ -52,10 +52,31 @@ function extra(m, provider) {
   return row
 }
 
+// DSH can replace the whole providers map when a profile supplies its own.
+// Fill absent groups during an owner-requested refresh. Keep existing settings
+// intact so that the safety checks below can reject incompatible overrides.
+function withGoRoutes(providers) {
+  const result = {...providers}
+  const group = {apiKeyEnv:key, models:[]}
+  if (!Object.hasOwn(result,native))
+    result[native] = {...group, displayName:'OpenCode Go'}
+  if (!Object.hasOwn(result,chat))
+    result[chat] = {...group, displayName:'OpenCode Go · Additional chat',
+      api:'openai-completions', baseURL:openai, defaultMaxTokens:1048576,
+      compat:{supportsStore:false, supportsStrictMode:true, maxTokensField:'max_tokens',
+        requiresReasoningContentOnAssistantMessages:true}}
+  if (!Object.hasOwn(result,responses))
+    result[responses] = {...group, displayName:'OpenCode Go · Additional responses',
+      api:'openai-responses', baseURL:openai, defaultMaxTokens:4194304}
+  return result
+}
+
 // Pure planning step. Never copy a URL, header, credential or plugin setting from a listing.
 export function plan(providers, data, installed, selected) {
   const damaged = 'Catalog incomplete or unexpected. Kept your current models.'
   const unsafe = 'Your Go routes have changed. Check the provider settings before refreshing.'
+  expect(providers == null || (typeof providers === 'object' && !Array.isArray(providers)), unsafe)
+  providers = withGoRoutes(providers)
   expect(routes.every(k=>providers?.[k]?.apiKeyEnv === key && Array.isArray(providers[k].models))
     && !providers[native].baseURL && providers[chat].baseURL === openai && providers[responses].baseURL === openai
     && providers[chat].api === 'openai-completions' && providers[responses].api === 'openai-responses', unsafe)
@@ -74,6 +95,8 @@ export function plan(providers, data, installed, selected) {
     // Retain saved session routes even when a DSH update adds a formerly missing model.
     if (builtIn.has(m.id) && (!previous || previous.route === native)) {
       const row = {...previous?.model, id:m.id}
+      if (!previous && m.id === "deepseek-v4.1-flash-fast")
+        row.reasoningEfforts = {low:"low", high:"high", max:"max", off:null}
       const custom = previous?.model.name
       if (!custom || ['deepseek-v4.1-flash','hy4-flash'].includes(m.id)) {
         if (m.name !== builtIn.get(m.id).name) row.name = m.name

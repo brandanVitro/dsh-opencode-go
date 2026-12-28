@@ -1,5 +1,5 @@
 // DSH supplies React, controls, and the authenticated connection.
-window.__ModuleLoader__.load({id:'@local/dsh-opencode-go',factory:require=>{
+window.__ModuleLoader__.load({id:'dsh-opencode-go',factory:require=>{
   const {createElement:h,useEffect,useRef,useState} = require('react')
   const {Button,IconRefreshOutlineRegular} = require('@deepseek-ai/dsh-client-ui-primitives/client')
   const muted = {opacity:.72,fontSize:12}
@@ -66,7 +66,7 @@ window.__ModuleLoader__.load({id:'@local/dsh-opencode-go',factory:require=>{
         h('div',{style:muted},'Refresh updates this profile’s subscription models. Turning off the plugin keeps your saved models and key.'))
     }
     ctx.slots.inject('plugins.bundle.config',()=>ctx.slots.register({
-      name:'plugins.bundle.config',key:'@local/dsh-opencode-go'
+      name:'plugins.bundle.config',key:'dsh-opencode-go'
     },Panel))
   }}
 }})

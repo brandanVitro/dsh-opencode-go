@@ -1,3 +1,96 @@
+# Provide Go routes without choosing a default model or changing helper tasks.
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      opencode-go:
+        displayName: OpenCode Go
+        apiKeyEnv: OPENCODE_GO_API_KEY
+        models:
+          - id: deepseek-v4.1-flash
+          - id: deepseek-v4-pro
+          - id: glm-5.3
+          - id: grok-4.7
+          - id: glm-5.3-flash
+          - id: gpt-5.6-luna
+          - id: gpt-6-luna
+          - id: claude-haiku-5-5
+          - id: kimi-k3
+          - id: mimo-v2.6-flash
+          - id: mimo-v2.6-pro
+          - id: minimax-m3
+          - id: minimax-m3.1-flash
+          - id: qwen3.8-max
+          - id: qwen3.8-flash
+          - id: qwen3.7-plus
+          - id: kimi-k3.1-pro
+          - id: gemini-4-argon
+          - id: hy4
+          - id: qwen4-max
+          - id: longcat-2.5
+          - id: step-5
+          - id: hy4-flash
+            name: Hy4.1 flash
+          - id: glm-5.4
+          - id: minimax-m4
+          - id: muse-ember-1.1
+          - id: deepseek-v4.1-flash-fast
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+              'off': null
+          - id: glm-5.3-fast
+          - id: kimi-k3.1-pro-fast
+      opencode-go-chat:
+        displayName: OpenCode Go · Additional chat
+        apiKeyEnv: OPENCODE_GO_API_KEY
+        api: openai-completions
+        baseURL: https://opencode.ai/inference/go/openai/v1
+        defaultMaxTokens: 1048576
+        compat:
+          supportsStore: false
+          supportsStrictMode: true
+          maxTokensField: max_tokens
+          requiresReasoningContentOnAssistantMessages: true
+        models:
+          - id: kimi-k3.2-flash
+            name: Kimi K3.2 Flash
+            input:
+              - text
+              - image
+            contextWindow: 1048576
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+      opencode-go-responses:
+        displayName: OpenCode Go · Additional responses
+        apiKeyEnv: OPENCODE_GO_API_KEY
+        api: openai-responses
+        baseURL: https://opencode.ai/inference/go/openai/v1
+        defaultMaxTokens: 4194304
+        models:
+          - id: subq-savant-1.4
+            name: SubQ Savant 1.4
+            input:
+              - text
+              - image
+            contextWindow: 4194304
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: subq-savant-1.5
+            name: SubQ Savant 1.5
+            input:
+              - text
+              - image
+            contextWindow: 4194304
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
 - insert:
     - id: local-opencode-go
-      name: '@local/dsh-opencode-go'
+      name: 'dsh-opencode-go'

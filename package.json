@@ -1,6 +1,6 @@
 {
   "name": "dsh-opencode-go",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "OpenCode Go session handling, subscription models and usage for DeepSeek Harness.",
   "license": "MIT",
   "repository": {

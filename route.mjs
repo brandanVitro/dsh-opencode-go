@@ -1,4 +1,4 @@
-// Local DSH plugin. Uses the public inference hooks only, without handling credentials.
+// DSH plugin. Uses the public inference hooks only, without handling credentials.
 import { randomUUID } from 'node:crypto'
 
 export const name = 'local-opencode-go'
